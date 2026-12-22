@@ -71,14 +71,12 @@ h1 { font-size: clamp(2.75rem, 8.6vw, 7.5rem); letter-spacing: -.02em; }
 .reset { min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
 .note { margin-top: 18px; max-width: 36em; }
 
-.visit { background: var(--leaf); color: #fff; display: grid; grid-template-columns: 7fr 5fr; }
+.visit { background: var(--leaf); color: #fff; }
 .visit :focus-visible { outline-color: var(--freesia); }
-.where { padding: clamp(44px, 7vw, 96px) var(--side); }
+.where { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; padding: clamp(44px, 7vw, 96px) var(--side); }
 .where h2 { font-size: clamp(2.25rem, 5vw, 4rem); }
-dl { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 12px 28px; font-size: 1.1875rem; }
-.photo { min-height: 320px; background: var(--stem); display: grid; place-items: center; text-align: center; padding: 24px; }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
-.photo:has(img) { padding: 0; }
+#map { white-space: nowrap; }
+dl { display: grid; align-content: start; grid-template-columns: auto 1fr; gap: 12px 28px; font-size: 1.1875rem; }
 
 @media (max-width: 720px) {
   .tank { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -86,8 +84,7 @@ dl { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 12px
   .tag { padding: 12px 0 16px; }
   .count { gap: 0; }
   .intro br { display: none; }
-  .visit { grid-template-columns: 1fr; }
-  .photo { min-height: 240px; }
+  .where { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 400px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 14px; } }
 @media (prefers-reduced-motion: reduce) { .stalk { transition: none; } }
@@ -106,7 +103,6 @@ const SHOP = {
   hours: "10:00 ~ 20:00",
   closed: "매주 수요일",
   priceDate: "2026. 12. 22.",        // 가격을 마지막으로 고친 날
-  photo: "",            // 가게 앞 사진 파일 경로
 };
 // shape: rose, tulip, gerbera, ranunculus, daisy, eucalyptus / 가격은 모두 예시
 const FLOWERS = [
@@ -119,7 +115,7 @@ const FLOWERS = [
 ];
 </script>
 
-<p class="draft" id="draft" hidden>시안입니다. 꽃 종류와 가격은 예시이고, 가게 사진은 아직 없습니다.</p>
+<p class="draft" id="draft" hidden>시안입니다. 꽃 종류와 가격은 예시입니다.</p>
 
 <main>
   <section class="window">
@@ -154,7 +150,6 @@ const FLOWERS = [
         <dt>전화</dt><dd data-info="phone" data-blank="전화번호"></dd>
       </dl>
     </div>
-    <div class="photo" id="photo"><span class="blank">가게 앞 사진 넣을 자리</span></div>
   </section>
 </main>
 <noscript><p class="draft">꽃과 가격을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
@@ -200,7 +195,6 @@ document.querySelectorAll("[data-info]").forEach(el => {
 $("draft").hidden = !SHOP.draft;
 if (SHOP.name) document.title = SHOP.name;
 if (SHOP.address) { $("map").href = "https://map.kakao.com/link/search/" + encodeURIComponent(SHOP.address.split(",")[0]); $("map").hidden = false; }
-if (SHOP.photo) { const i = new Image(); i.src = SHOP.photo; i.alt = "가게 앞모습"; $("photo").replaceChildren(i); }
 if (SHOP.phone) { $("call").href = "tel:" + SHOP.phone.replace(/[^\d+]/g, ""); $("call").textContent = SHOP.phone + " 전화하기"; }
 else $("call").innerHTML = '<span class="blank">전화번호 넣을 자리</span>';
 

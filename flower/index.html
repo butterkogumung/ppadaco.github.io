@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동네 꽃집</title>
-<meta name="description" content="한 송이부터 파는 동네 꽃집. 꽃과 가격을 보고 전화로 예약하세요.">
+<title>꽃파니</title>
+<meta name="description" content="한 송이부터 파는 동네 꽃집 꽃파니. 꽃과 가격을 보고 전화로 예약하세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap">
@@ -100,12 +100,12 @@ dl { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 12px
    빈칸("")은 화면에 점선으로 "넣을 자리"가 표시됩니다. */
 const SHOP = {
   draft: true,          // 꽃과 가격까지 실제 값으로 바꾼 뒤 false (맨 위 시안 안내가 사라짐)
-  name: "",
-  phone: "",            // 숫자와 하이픈으로 입력
-  address: "",
-  hours: "",
-  closed: "",
-  priceDate: "",        // 가격을 마지막으로 고친 날
+  name: "꽃파니",
+  phone: "02-2020-2034",            // 숫자와 하이픈으로 입력
+  address: "서울시 영등포구 테헤란로 448, 1층",
+  hours: "10:00 ~ 20:00",
+  closed: "매주 수요일",
+  priceDate: "2026. 12. 22.",        // 가격을 마지막으로 고친 날
   photo: "",            // 가게 앞 사진 파일 경로
 };
 // shape: rose, tulip, gerbera, ranunculus, daisy, eucalyptus / 가격은 모두 예시
@@ -119,7 +119,7 @@ const FLOWERS = [
 ];
 </script>
 
-<p class="draft" id="draft" hidden>시안입니다. 꽃 종류와 가격은 예시이고, 점선은 가게 정보를 넣을 자리입니다.</p>
+<p class="draft" id="draft" hidden>시안입니다. 꽃 종류와 가격은 예시이고, 가게 사진은 아직 없습니다.</p>
 
 <main>
   <section class="window">
@@ -199,7 +199,7 @@ document.querySelectorAll("[data-info]").forEach(el => {
 });
 $("draft").hidden = !SHOP.draft;
 if (SHOP.name) document.title = SHOP.name;
-if (SHOP.address) { $("map").href = "https://map.kakao.com/link/search/" + encodeURIComponent(SHOP.address); $("map").hidden = false; }
+if (SHOP.address) { $("map").href = "https://map.kakao.com/link/search/" + encodeURIComponent(SHOP.address.split(",")[0]); $("map").hidden = false; }
 if (SHOP.photo) { const i = new Image(); i.src = SHOP.photo; i.alt = "가게 앞모습"; $("photo").replaceChildren(i); }
 if (SHOP.phone) { $("call").href = "tel:" + SHOP.phone.replace(/[^\d+]/g, ""); $("call").textContent = SHOP.phone + " 전화하기"; }
 else $("call").innerHTML = '<span class="blank">전화번호 넣을 자리</span>';

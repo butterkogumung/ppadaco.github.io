@@ -1,0 +1,132 @@
+/* 색·서체 값은 ../styles/tokens.css 에서 바꿉니다. 아래 파생색도 그 값에서 섞어 만듭니다. */
+:root {
+  --leaf-dark: color-mix(in srgb, var(--color-primary) 62%, var(--color-text));
+  --leaf-light: color-mix(in srgb, var(--color-primary) 55%, var(--color-background));
+  --petal-pale: color-mix(in srgb, var(--color-accent) 14%, var(--color-background));
+  --petal-mid: color-mix(in srgb, var(--color-accent) 42%, var(--color-background));
+  --petal-deep: color-mix(in srgb, var(--color-accent) 74%, var(--color-background));
+  --paper-fold: color-mix(in srgb, var(--color-secondary) 82%, var(--color-text));
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--color-text); outline-offset: 3px; }
+.on-olive :focus-visible { outline-color: var(--color-on-primary); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: var(--color-background); color: var(--color-text); }
+
+/* 아직 채우지 않은 가게 정보 */
+.todo { border-bottom: 2px dashed var(--color-accent); }
+
+/* 첫 화면 */
+.hero { background: var(--color-primary); color: var(--color-on-primary); overflow: hidden; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; padding: 1.25rem var(--gutter); }
+.name { font-family: var(--font-heading); font-weight: 700; font-size: 1.375rem; color: inherit; text-decoration: none; }
+.bar ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.bar li a { display: block; padding: .5rem 0; color: inherit; font-weight: 500; text-decoration: none; }
+.bar li a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.hero-body { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; padding: 0 var(--gutter); max-width: 84rem; margin: auto; }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.75rem); line-height: 1.22; letter-spacing: -.02em; }
+.hero p { margin-top: 1.5rem; font-size: 1.1875rem; font-weight: 500; max-width: 26em; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.button { padding: .8rem 1.5rem; border: 2px solid var(--color-background); border-radius: 4px; font-weight: 700; text-decoration: none; color: var(--color-on-primary); }
+.button.solid { background: var(--color-background); color: var(--color-text); }
+.button:hover { text-decoration: underline; text-underline-offset: .3em; }
+.bouquet { width: 100%; max-width: 34rem; justify-self: center; margin-bottom: -3.5rem; }
+
+/* 그림 색 */
+.c-dark { fill: var(--leaf-dark); } .c-light { fill: var(--leaf-light); }
+.c-pale { fill: var(--petal-pale); } .c-mid { fill: var(--petal-mid); }
+.c-deep { fill: var(--petal-deep); } .c-clay { fill: var(--color-accent); }
+.c-cream { fill: var(--color-background); } .c-paper { fill: var(--color-secondary); }
+.c-fold { fill: var(--paper-fold); } .c-ink { fill: var(--color-text); }
+.s-dark { fill: none; stroke: var(--leaf-dark); } .s-light { fill: none; stroke: var(--leaf-light); }
+.s-clay { fill: none; stroke: var(--color-accent); } .s-deep { fill: none; stroke: var(--petal-deep); }
+.s-dark, .s-light, .s-clay, .s-deep { stroke-width: 4; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stem { animation: gather 1s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes gather { from { transform: translateY(170px); } }
+}
+
+/* 꽃 달력 */
+section { padding: clamp(4rem, 9vw, 7.5rem) var(--gutter); }
+.wrap { max-width: 75rem; margin: auto; }
+.lead { margin-top: .75rem; max-width: 36em; }
+.now { font-weight: 700; }
+.calendar { margin-top: 2.5rem; }
+.months, .flower { display: grid; grid-template-columns: 11rem 1fr; align-items: center; }
+.months ol, .track { display: grid; grid-template-columns: repeat(12, 1fr); }
+.months li { text-align: center; font-size: .9375rem; padding: .25rem 0; }
+.months li.this { background: var(--color-text); color: var(--color-background); font-weight: 700; border-radius: 4px 4px 0 0; }
+.flower { border-top: 1px solid var(--color-secondary); }
+.flower h3 { font-size: 1.1875rem; }
+.flower p { font-size: .9375rem; line-height: 1.4; }
+.flower > div:first-child { padding: .7rem 0; }
+.track { position: relative; align-self: stretch; align-items: center; }
+.track i { grid-row: 1; height: 1.5rem; background: var(--petal-mid); border-radius: 1rem; }
+.flower.open .track i { background: var(--color-accent); }
+.track b { grid-row: 1; align-self: stretch; background: color-mix(in srgb, var(--color-secondary) 55%, transparent); }
+
+/* 가게 이야기 */
+.story { background: var(--color-secondary); }
+.story .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem clamp(2rem, 7vw, 6rem); }
+.story p + p { margin-top: 1.25rem; }
+.story div p { max-width: 34em; font-size: 1.125rem; }
+
+/* 상품 */
+.goods { margin-top: 2.5rem; }
+.goods li { display: grid; grid-template-columns: 7rem 1fr auto; gap: .25rem 2rem; align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--color-secondary); }
+.goods li:last-child { border-bottom: 1px solid var(--color-secondary); }
+.goods svg { width: 7rem; height: 7rem; }
+.goods h3 { font-size: 1.5rem; }
+.goods .price { font-weight: 700; }
+
+/* 주문 방법 */
+.order { padding-top: 0; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 2.5rem; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps h3 { font-size: 1.375rem; margin-bottom: .5rem; }
+.steps h3::before { content: counter(step) ". "; color: var(--color-accent); }
+
+/* 오시는 길 */
+.visit { background: var(--color-text); color: var(--color-background); }
+.visit :focus-visible { outline-color: var(--color-background); }
+.visit .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); }
+.visit dl { margin-top: 2rem; }
+.visit dl div { display: grid; grid-template-columns: 6rem 1fr; padding: .85rem 0; border-top: 1px solid color-mix(in srgb, var(--color-secondary) 35%, transparent); }
+.visit dt { font-weight: 700; }
+.visit .todo { border-color: var(--color-secondary); }
+.map { display: grid; place-items: center; min-height: 20rem; padding: 2rem; text-align: center; border: 2px dashed var(--color-secondary); border-radius: 4px; }
+footer { padding: 1.5rem var(--gutter); background: var(--color-text); color: var(--color-secondary); font-size: .9375rem; }
+
+@media (max-width: 760px) {
+  .hero-body, .story .wrap, .visit .wrap, .steps { grid-template-columns: 1fr; }
+  .hero-body { padding-top: 1.5rem; }
+  .bouquet { max-width: 24rem; }
+  .bar ul { gap: 0 1.1rem; }
+  .months { grid-template-columns: 1fr; }
+  .months li { font-size: .8125rem; }
+  .flower { grid-template-columns: 1fr; }
+  .flower > div:first-child { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem 0 0; }
+  .track { min-height: 2.5rem; }
+  .goods li { grid-template-columns: 5rem 1fr; gap: .25rem 1.25rem; }
+  .goods svg { width: 5rem; height: 5rem; grid-row: span 2; }
+  .goods .price { grid-column: 2; }
+}

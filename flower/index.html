@@ -96,7 +96,7 @@ dl { display: grid; align-content: start; grid-template-columns: auto 1fr; gap: 
 /* ───────── 가게 정보: 여기만 고치면 됩니다 ─────────
    빈칸("")은 화면에 점선으로 "넣을 자리"가 표시됩니다. */
 const SHOP = {
-  draft: true,          // 꽃과 가격까지 실제 값으로 바꾼 뒤 false (맨 위 시안 안내가 사라짐)
+  draft: false,         // true로 바꾸면 맨 위에 시안 안내가 나타남
   name: "꽃파니",
   phone: "02-2020-2034",            // 숫자와 하이픈으로 입력
   address: "서울시 강남구 테헤란로 448, 1층",
@@ -104,7 +104,7 @@ const SHOP = {
   closed: "매주 수요일",
   priceDate: "2026. 12. 22.",        // 가격을 마지막으로 고친 날
 };
-// shape: rose, tulip, gerbera, ranunculus, daisy, eucalyptus / 가격은 모두 예시
+// shape: rose, tulip, gerbera, ranunculus, daisy, eucalyptus
 const FLOWERS = [
   { name: "장미",       price: 3000, unit: "송이", shape: "rose" },
   { name: "튤립",       price: 3500, unit: "송이", shape: "tulip" },
